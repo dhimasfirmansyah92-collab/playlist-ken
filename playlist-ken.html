@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Playlist Musik 🎶</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Supaya mobile friendly -->
+  <style>
+    * {margin: 0; padding: 0; box-sizing: border-box;}
+    body, html {
+      height: 100%; width: 100%;
+      font-family: Arial, sans-serif;
+      overflow-x: hidden;
+      color: white;
+    }
+    /* Background Video */
+    #bg-video {
+      position: fixed; top: 0; left: 0;
+      min-width: 100%; min-height: 100%;
+      object-fit: cover;
+      z-index: -1;
+    }
+    /* Playlist Container */
+    .playlist-container {
+      max-width: 450px;
+      margin: 40px auto 160px auto; /* jarak lebih besar dari atas & bawah */
+      padding: 25px 20px;
+      background: rgba(106, 13, 173, 0.35); /* 💜 ungu transparan */
+      border-radius: 18px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 6px 25px rgba(0,0,0,0.35);
+    }
+    h1 {
+      text-align: center; margin-bottom: 25px; font-size: 22px;
+      color: #fff;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+    }
+    .track {
+      display: flex; align-items: center;
+      background: rgba(138, 43, 226, 0.35); /* 💜 transparan */
+      margin-bottom: 18px; padding: 12px;
+      border-radius: 12px; cursor: pointer;
+      transition: 0.3s;
+    }
+    .track:hover {
+      background: rgba(186, 85, 211, 0.55); /* hover lebih terang */
+      transform: scale(1.02);
+      box-shadow: 0 0 14px rgba(186, 85, 211, 0.7); /* glow efek */
+    }
+    .track img {
+      width: 55px; height: 55px;
+      border-radius: 10px; margin-right: 14px;
+      object-fit: cover;
+    }
+    .track-info strong {font-size: 16px;}
+    .track-info span {font-size: 13px; color: #ddd;}
+
+    /* Player Custom */
+    .player {
+      position: fixed; bottom: 0; left: 0;
+      width: 100%; background: rgba(0,0,0,0.8);
+      padding: 16px; text-align: center;
+      backdrop-filter: blur(6px);
+    }
+    .controls {
+      display: flex; justify-content: center;
+      align-items: center; gap: 20px;
+      margin-bottom: 12px;
+    }
+    .btn {
+      background: linear-gradient(135deg, #8e2de2, #4a00e0); /* 💜 gradasi ungu */
+      border: none;
+      color: white;
+      width: 55px; 
+      height: 55px;
+      border-radius: 50%; /* biar bulat */
+      cursor: pointer;
+      font-size: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: 0.3s;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3); /* efek bayangan */
+    }
+    .btn:hover {
+      background: linear-gradient(135deg, #a445f7, #6a11cb); /* hover lebih terang */
+      transform: scale(1.1); /* efek membesar */
+      box-shadow: 0 6px 16px rgba(0,0,0,0.45);
+    }
+    .progress-container {
+      width: 95%; max-width: 500px;
+      height: 8px; background: rgba(255,255,255,0.2);
+      border-radius: 5px; margin: 8px auto;
+      cursor: pointer;
+    }
+    .progress {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, #ff00ff, #00ffff);
+      border-radius: 5px;
+    }
+    .time {
+      display: flex; justify-content: space-between;
+      font-size: 12px; color: #ddd;
+      width: 95%; max-width: 500px;
+      margin: 8px auto;
+    }
+    .volume {
+      display: flex; align-items: center; gap: 10px;
+      justify-content: center; margin-top: 10px;
+      font-size: 14px;
+    }
+    .volume input {width: 110px;}
+    /* Now Playing Card */
+    .now-playing-card {
+      margin-top: 16px; display: flex;
+      align-items: center; justify-content: center;
+      background: rgba(255,255,255,0.1);
+      padding: 10px; border-radius: 12px;
+      width: fit-content; margin-left: auto; margin-right: auto;
+      animation: fadeIn 0.5s ease;
+    }
+    .now-playing-card img {
+      width: 60px; height: 60px; border-radius: 10px;
+      margin-right: 10px; object-fit: cover;
+    }
+    .now-playing-card .info strong {font-size: 15px;}
+    .now-playing-card .info span {font-size: 13px; color: #ccc;}
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(20px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    /* 📱 Responsive untuk layar kecil */
+    @media (max-width: 600px) {
+      .playlist-container {max-width: 90%; padding: 15px;}
+      h1 {font-size: 19px;}
+      .track {padding: 10px;}
+      .track img {width: 48px; height: 48px;}
+      .track-info strong {font-size: 14px;}
+      .track-info span {font-size: 12px;}
+      .btn {width: 48px; height: 48px; font-size: 18px;}
+      .volume input {width: 90px;}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background Video -->
+  <video autoplay muted loop id="bg-video">
+    <source src="jinwo.mp4" type="video/mp4">
+  </video>
+
+  <!-- Playlist -->
+  <div class="playlist-container">
+    <h1>KEN PLAY LIST</h1>
+    <div class="track" onclick="playTrack(0)">
+      <img src="cover1.jpg" alt="cover"><div class="track-info"><strong>Gata Only - Remix</strong><br><span>FloyyMenor,Cris MJ</span></div>
+    </div>
+    <div class="track" onclick="playTrack(1)">
+      <img src="cover2.jpg" alt="cover"><div class="track-info"><strong>Peligrosa</strong><br><span>FloyyMenor</span></div>
+    </div>
+    <div class="track" onclick="playTrack(2)">
+      <img src="cover3.jpg" alt="cover"><div class="track-info"><strong>One Of The Girls X Good For You</strong><br><span>The Weeknd, JENNIE, LILY-ROSE DEPP</span></div>
+    </div>
+    <div class="track" onclick="playTrack(3)">
+      <img src="cover4.jpg" alt="cover"><div class="track-info"><strong>Mangu</strong><br><span>Fourtwnty, Charita Utami</span></div>
+    </div>
+    <div class="track" onclick="playTrack(4)">
+      <img src="cover5.jpg" alt="cover"><div class="track-info"><strong>X (Feat. Maluma & Ozuna) - Remix </strong><br><span>Nicky Jam, J Balvin, Maluma, Ozuna</span></div>
+    </div>
+    <div class="track" onclick="playTrack(5)">
+      <img src="cover6.jpg" alt="cover"><div class="track-info"><strong>Where We Are</strong><br><span>One Direction</span></div>
+    </div>
+  </div>
+
+  <!-- Player -->
+  <div class="player">
+    <div class="controls">
+      <button class="btn" id="prev">⏮</button>
+      <button class="btn" id="play">▶</button>
+      <button class="btn" id="next">⏭</button>
+    </div>
+    <div class="progress-container" id="progress-container">
+      <div class="progress" id="progress"></div>
+    </div>
+    <div class="time">
+      <span id="current-time">0:00</span>
+      <span id="duration">0:00</span>
+    </div>
+    <div class="volume">🔊 <input type="range" id="volume" min="0" max="1" step="0.01" value="1"></div>
+    <div id="now-playing"></div>
+  </div>
+
+  <audio id="audio"></audio>
+
+  <script>
+    const playlist = [
+      { title: "Gata Only - Remix", artist: "FloyyMenor,Cris MJ", src: "lagu1.mp3", cover: "cover1.jpg" },
+      { title: "Peligrosa", artist: "FloyyMenor", src: "lagu2.mp3", cover: "cover2.jpg" },
+      { title: "One Of The Girls X Good For You", artist: "The Weeknd, JENNIE, LILY-ROSE DEPP", src: "lagu3.mp3", cover: "cover3.jpg" },
+      { title: "Mangu", artist: "Fourtwnty, Charita Utami", src: "lagu4.mp3", cover: "cover4.jpg" },
+      { title: "X (Feat. Maluma & Ozuna) - Remix", artist: "Nicky Jam, J Balvin, Maluma, Ozuna", src: "lagu5.mp3", cover: "cover5.jpg" },
+      { title: "Where We Are", artist: "One Direction", src: "lagu6.mp3", cover: "cover6.jpg" }
+    ];
+
+    const audio = document.getElementById("audio");
+    const playBtn = document.getElementById("play");
+    const prevBtn = document.getElementById("prev");
+    const nextBtn = document.getElementById("next");
+    const progress = document.getElementById("progress");
+    const progressContainer = document.getElementById("progress-container");
+    const currentTimeEl = document.getElementById("current-time");
+    const durationEl = document.getElementById("duration");
+    const volume = document.getElementById("volume");
+    const nowPlaying = document.getElementById("now-playing");
+
+    let songIndex = 0;
+    let isPlaying = false;
+
+    function loadSong(index) {
+      songIndex = index;
+      audio.src = playlist[index].src;
+      nowPlaying.innerHTML = `
+        <div class="now-playing-card">
+          <img src="${playlist[index].cover}" alt="cover">
+          <div class="info"><strong>${playlist[index].title}</strong><br><span>${playlist[index].artist}</span></div>
+        </div>
+      `;
+    }
+
+    function playSong() {
+      audio.play();
+      isPlaying = true;
+      playBtn.textContent = "⏸";
+    }
+
+    function pauseSong() {
+      audio.pause();
+      isPlaying = false;
+      playBtn.textContent = "▶";
+    }
+
+    function playTrack(index) {
+      loadSong(index);
+      playSong();
+    }
+
+    playBtn.addEventListener("click", () => { isPlaying ? pauseSong() : playSong(); });
+
+    prevBtn.addEventListener("click", () => {
+      songIndex = (songIndex - 1 + playlist.length) % playlist.length;
+      loadSong(songIndex); playSong();
+    });
+
+    nextBtn.addEventListener("click", () => {
+      songIndex = (songIndex + 1) % playlist.length;
+      loadSong(songIndex); playSong();
+    });
+
+    // Progress bar update
+    audio.addEventListener("timeupdate", () => {
+      const { currentTime, duration } = audio;
+      const percent = (currentTime / duration) * 100;
+      progress.style.width = percent + "%";
+
+      let min = Math.floor(currentTime / 60), sec = Math.floor(currentTime % 60);
+      if (sec < 10) sec = "0" + sec;
+      currentTimeEl.textContent = `${min}:${sec}`;
+
+      if (duration) {
+        let dmin = Math.floor(duration / 60), dsec = Math.floor(duration % 60);
+        if (dsec < 10) dsec = "0" + dsec;
+        durationEl.textContent = `${dmin}:${dsec}`;
+      }
+    });
+
+    progressContainer.addEventListener("click", (e) => {
+      const width = progressContainer.clientWidth;
+      const clickX = e.offsetX;
+      const duration = audio.duration;
+      audio.currentTime = (clickX / width) * duration;
+    });
+
+    volume.addEventListener("input", () => { audio.volume = volume.value; });
+
+    // Auto next
+    audio.addEventListener("ended", () => { nextBtn.click(); });
+  </script>
+</body>
+</html>
