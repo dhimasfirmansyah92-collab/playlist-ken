@@ -22,9 +22,9 @@
     /* Playlist Container */
     .playlist-container {
       max-width: 450px;
-      margin: 40px auto 160px auto; /* jarak lebih besar dari atas & bawah */
+      margin: 40px auto 160px auto;
       padding: 25px 20px;
-      background: rgba(106, 13, 173, 0.35); /* 💜 ungu transparan */
+      background: rgba(106, 13, 173, 0.35);
       border-radius: 18px;
       backdrop-filter: blur(12px);
       box-shadow: 0 6px 25px rgba(0,0,0,0.35);
@@ -36,15 +36,15 @@
     }
     .track {
       display: flex; align-items: center;
-      background: rgba(138, 43, 226, 0.35); /* 💜 transparan */
+      background: rgba(138, 43, 226, 0.35);
       margin-bottom: 18px; padding: 12px;
       border-radius: 12px; cursor: pointer;
       transition: 0.3s;
     }
     .track:hover {
-      background: rgba(186, 85, 211, 0.55); /* hover lebih terang */
+      background: rgba(186, 85, 211, 0.55);
       transform: scale(1.02);
-      box-shadow: 0 0 14px rgba(186, 85, 211, 0.7); /* glow efek */
+      box-shadow: 0 0 14px rgba(186, 85, 211, 0.7);
     }
     .track img {
       width: 55px; height: 55px;
@@ -66,26 +66,40 @@
       align-items: center; gap: 20px;
       margin-bottom: 12px;
     }
+    /* 🔥 Tombol transparan ungu */
     .btn {
-      background: linear-gradient(135deg, #8e2de2, #4a00e0); /* 💜 gradasi ungu */
-      border: none;
+      background: rgba(138, 43, 226, 0.25);
+      border: 2px solid rgba(186, 85, 211, 0.6);
       color: white;
       width: 55px; 
       height: 55px;
-      border-radius: 50%; /* biar bulat */
+      border-radius: 50%;
       cursor: pointer;
-      font-size: 20px;
+      font-size: 22px;
       display: flex;
       justify-content: center;
       align-items: center;
       transition: 0.3s;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.3); /* efek bayangan */
+      backdrop-filter: blur(4px);
+      box-shadow: 0 0 12px rgba(186, 85, 211, 0.4);
     }
     .btn:hover {
-      background: linear-gradient(135deg, #a445f7, #6a11cb); /* hover lebih terang */
-      transform: scale(1.1); /* efek membesar */
-      box-shadow: 0 6px 16px rgba(0,0,0,0.45);
+      background: rgba(186, 85, 211, 0.4);
+      transform: scale(1.15);
+      box-shadow: 0 0 18px rgba(186, 85, 211, 0.8);
+      color: #ffccff;
     }
+
+    /* ✨ Animasi pulse khusus tombol Play */
+    .pulse {
+      animation: pulseGlow 1.6s infinite;
+    }
+    @keyframes pulseGlow {
+      0% { box-shadow: 0 0 12px rgba(186, 85, 211, 0.5); }
+      50% { box-shadow: 0 0 25px rgba(186, 85, 211, 0.9); transform: scale(1.08); }
+      100% { box-shadow: 0 0 12px rgba(186, 85, 211, 0.5); }
+    }
+
     .progress-container {
       width: 95%; max-width: 500px;
       height: 8px; background: rgba(255,255,255,0.2);
@@ -129,7 +143,7 @@
       to {opacity: 1; transform: translateY(0);}
     }
 
-    /* 📱 Responsive untuk layar kecil */
+    /* 📱 Responsive */
     @media (max-width: 600px) {
       .playlist-container {max-width: 90%; padding: 15px;}
       h1 {font-size: 19px;}
@@ -176,7 +190,7 @@
   <div class="player">
     <div class="controls">
       <button class="btn" id="prev">⏮</button>
-      <button class="btn" id="play">▶</button>
+      <button class="btn pulse" id="play">▶</button>
       <button class="btn" id="next">⏭</button>
     </div>
     <div class="progress-container" id="progress-container">
